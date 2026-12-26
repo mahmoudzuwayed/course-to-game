@@ -1,7 +1,7 @@
 {
   "name": "course-to-game",
   "displayName": "Course to Game",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "description": "Turn a course, chapter, PDF, notes or topic into a playable learning game set in the world of its topic, with animated full-screen scenes, storytelling, sound effects and levels.",
   "author": { "name": "Mahmoud Zuwayed" },
   "license": "MIT",

@@ -35,7 +35,7 @@ When you supply material, the skill tells Claude to take facts only from it. Whe
 
 ## Privacy
 
-This plugin contains written instructions and example code for building game pages. It has no hooks or connectors, and it does not collect or send data to its author. Games it helps build may load fonts from Google Fonts and the Three.js library from cdnjs, which receive a normal web request when a game is opened. Your material is handled by Claude under your own Claude account settings.
+This plugin contains only written instructions. It has no hooks or connectors, and it does not collect or send data to its author. Games it helps build may load fonts and a 3D library from public services such as Google Fonts, which receive a normal web request when a game is opened. Your material is handled by Claude under your own Claude account settings.
 
 ## License
 

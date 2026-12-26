@@ -101,7 +101,7 @@ Tell one continuous story across the levels, with a main character, a goal and a
 
 ### Make it look like a film, not a form
 
-Before writing the page, read `references/visual-style.md`. It has the layout, four visual templates (Cinematic, Toy world, Poster, Blueprint), tested code for the page frame and 3D stage, and checks.
+Before writing the page, read the visual style guide in this skill's references folder. It describes the layout, four visual templates (Cinematic, Toy world, Poster, Blueprint), the 3D stage and the checks. Write the page code yourself from that description.
 
 - Fill the whole screen with the game world. Open with a huge title over it, like a film poster.
 - Put lessons and answers in one panel in front of the world, and keep the challenge itself on a plain light surface.
@@ -118,22 +118,22 @@ Before writing the page, read `references/visual-style.md`. It has the layout, f
 - Keep movement behind or beside the text, never under it. Text must be readable within half a second of appearing.
 - Add a matching small motion icon next to the speaker icon, and turn motion off when the device asks for reduced motion. The game must look complete when still.
 - No fast flashing, and nothing that flashes more than 3 times a second.
-- Animate only `transform` and `opacity` where possible, and avoid animating blurs or filters, so phones stay smooth.
+- Animate only position, scale, rotation and opacity where possible, and avoid animating blurs or filters, so phones stay smooth.
 
 ### Arabic and other right-to-left languages
 
 Write in the language of the material, or the one the learner asks for. For Arabic, use simple Modern Standard Arabic unless they ask for a dialect. For Arabic, Hebrew, Persian or Urdu:
 
-- Set `lang` and `dir="rtl"` on the page, and use logical CSS such as `margin-inline-start` and `text-align: start`.
-- Wrap every equation, code snippet and formula in `<bdi dir="ltr">`. Without it, `12 ÷ 6 = 2` appears backwards.
-- Set `direction: rtl` on text inside SVG drawings. There, `text-anchor: start` means the right edge.
+- Set the page language and right-to-left direction, and use CSS logical properties for spacing and alignment, so the layout follows the reading direction.
+- Isolate every equation, code snippet and formula and set it left to right. Without this, 12 ÷ 6 = 2 appears backwards.
+- Set right-to-left direction on text inside SVG drawings too. There, the start of a label is its right edge.
 - Don't mirror diagrams that have a fixed direction, such as circuits, graphs and maps. Mirror arrows that mean next or back.
 - Load a font with full support for the script and use a taller line height. Never add letter spacing to Arabic.
 - Leave extra room for labels, because unit names are longer as words: "أمبير" instead of "A".
 - Use the technical terms from the material. If it has none, use the usual school term and give the English in brackets once.
 - Use the digits the material uses, 123 or ١٢٣, and don't mix them.
 - Follow the language's number grammar, such as شمعة، شمعتان، 3 شموع.
-- Read number-key shortcuts from the key's position (`event.code`), so they work on any keyboard layout.
+- Read number-key shortcuts from the physical position of the key, not the character it types, so they work on any keyboard layout.
 - Fit names and places to the learner's culture instead of translating them word for word.
 
 ## 5. Keep it accurate
