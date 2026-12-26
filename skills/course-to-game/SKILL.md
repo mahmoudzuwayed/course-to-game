@@ -63,12 +63,14 @@ Include:
 - an optional hint for each challenge, costing points
 - a short story explanation after every answer, right or wrong
 - sound effects with a visible mute button
+- an animated background and reactions, with a visible motion button
 - missed ideas returning later in a different form
 - an end screen with the score, weak topics and where to review them in the material
 - a replay button that shuffles the challenges
 
 Rules:
 - Most challenges should ask the learner to apply an idea, not recall a word.
+- Use at least two ways to play in each game, such as choosing, putting in order, moving a slider to set a value, tracing a route on a map, sorting, or repairing something. Match them to the real work of the subject.
 - Wrong options must be plausible and similar in length to the right one. Vary the position of the right answer.
 - Running out of lives restarts the level, not the whole game. Ideas missed before the restart earn half points, so the final score shows what the learner really knew.
 - Use the learner's language. Make it work on a phone and with a keyboard.
@@ -92,10 +94,47 @@ Tell one continuous story across the levels, with a main character, a goal and a
 - Include at least: button tap, correct, wrong, life lost, level complete and game won. Make them fit the world, such as a cash-register ring for a shop or a soft bubble for a cell.
 - Create or resume the audio context on the player's first tap or key press, because browsers block sound before that.
 - Keep sounds short and quiet. The wrong-answer sound should be gentle, not harsh. No looping background music unless the learner asks.
-- Show a labeled mute button on every screen, usable from the keyboard.
+- Show a small round speaker icon in the top corner of every screen to turn sound off, with an accessible name, usable from the keyboard.
 - Never use sound as the only signal. Show the same result with text and a visual change.
 - If audio is unavailable, the game must still work silently.
 - In a chat text adventure, skip sound effects.
+
+### Make it look like a film, not a form
+
+Before writing the page, read `references/visual-style.md`. It has the layout, four visual templates (Cinematic, Toy world, Poster, Blueprint), tested code for the page frame and 3D stage, and checks.
+
+- Fill the whole screen with the game world. Open with a huge title over it, like a film poster.
+- Put lessons and answers in one panel in front of the world, and keep the challenge itself on a plain light surface.
+- Move the camera to a new place for each level, and save the widest, most beautiful view for the win.
+- If the learner names a style, use it. Otherwise pick the template that fits the subject and say in one line that they can ask for another.
+- Take ideas from styles the learner likes, but never copy a specific site, template or artwork.
+
+### Bring the world to life with motion
+
+- Animate the background with slow, looping movement that belongs to the setting, such as waves and drifting clouds for a harbor, or steam and passing customers for a café.
+- Let the background follow the story: it changes as the learner progresses, such as a storm that clears or a town that lights up.
+- React to every answer: a short celebration when it is right, a small gentle shake when it is wrong, and a visible change when a life is lost.
+- Make the winning moment the biggest animation in the game.
+- Keep movement behind or beside the text, never under it. Text must be readable within half a second of appearing.
+- Add a matching small motion icon next to the speaker icon, and turn motion off when the device asks for reduced motion. The game must look complete when still.
+- No fast flashing, and nothing that flashes more than 3 times a second.
+- Animate only `transform` and `opacity` where possible, and avoid animating blurs or filters, so phones stay smooth.
+
+### Arabic and other right-to-left languages
+
+Write in the language of the material, or the one the learner asks for. For Arabic, use simple Modern Standard Arabic unless they ask for a dialect. For Arabic, Hebrew, Persian or Urdu:
+
+- Set `lang` and `dir="rtl"` on the page, and use logical CSS such as `margin-inline-start` and `text-align: start`.
+- Wrap every equation, code snippet and formula in `<bdi dir="ltr">`. Without it, `12 ÷ 6 = 2` appears backwards.
+- Set `direction: rtl` on text inside SVG drawings. There, `text-anchor: start` means the right edge.
+- Don't mirror diagrams that have a fixed direction, such as circuits, graphs and maps. Mirror arrows that mean next or back.
+- Load a font with full support for the script and use a taller line height. Never add letter spacing to Arabic.
+- Leave extra room for labels, because unit names are longer as words: "أمبير" instead of "A".
+- Use the technical terms from the material. If it has none, use the usual school term and give the English in brackets once.
+- Use the digits the material uses, 123 or ١٢٣, and don't mix them.
+- Follow the language's number grammar, such as شمعة، شمعتان، 3 شموع.
+- Read number-key shortcuts from the key's position (`event.code`), so they work on any keyboard layout.
+- Fit names and places to the learner's culture instead of translating them word for word.
 
 ## 5. Keep it accurate
 
@@ -105,11 +144,15 @@ When material was supplied, take facts only from it. If it is unclear or seems w
 
 - Every answer marked correct is correct according to the material.
 - Every key idea appears in at least one challenge.
+- Every puzzle has exactly one best answer, or accepts all equally good ones. Check calculated answers and routes with code.
 - The game can be won, lost and replayed without errors. If you can run a browser, play it through each way instead of only reading the code.
 - On a phone-sized screen, progress and the winning moment are visible, and no label covers another part of the picture.
 - The setting, actions and rewards clearly belong to the course topic.
+- In a right-to-left game, equations read in the right order and every label fits its shape.
 - Every story explanation ends with the plain idea, and no invented detail could be mistaken for a course fact.
 - Each sound plays after the first tap, and mute silences all of them.
+- The opening screen fits a laptop without scrolling, and the game still works if 3D is not available.
+- Motion is smooth, the motion button stops all of it, and nothing important is lost when it is off.
 
 ## 7. Finish
 
